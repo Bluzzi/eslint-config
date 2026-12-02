@@ -1,5 +1,5 @@
 # BUILDER:
-FROM node:25-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
   
 # Install PNPM:
@@ -21,7 +21,7 @@ RUN pnpm install -D --ignore-scripts react next @tanstack/react-query
 RUN pnpm run inspector:build
 
 # RUNNER:
-FROM node:25-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 # Copy only necessary files from the build stage:
