@@ -1,6 +1,6 @@
 ---
-name: Add ESLint config
-description: Guide for adding a new ESLint config (plugin) to the @bluzzi/eslint-config preset
+name: add-config
+description: Guide for adding a new ESLint config (plugin) to the @bluzzi/eslint-config preset. MUST be loaded before adding a plugin or a config to the preset.
 ---
 
 # Add a new ESLint config (plugin)

@@ -1,5 +1,6 @@
 ---
-description: Prepare the next release (version bump + user-facing release notes)
+name: release
+description: Prepare the next release (version bump and user-facing release notes). MUST be loaded when the user asks to prepare or publish a release.
 ---
 
 # Prepare a release
@@ -8,9 +9,7 @@ Goal: prepare the next release of `@bluzzi/eslint-config` by bumping the version
 
 ## 1. Ask the release type
 
-Release type passed as arguments: `$ARGUMENTS`
-
-If this contains `major` or `minor` (case-insensitive), use it as the release type. Otherwise, ask the user to choose between a MAJOR and a MINOR release, and wait for the answer before doing anything else.
+If the user's request names `major` or `minor` (case-insensitive), use it as the release type. Otherwise, ask the user to choose between a MAJOR and a MINOR release, and wait for the answer before doing anything else.
 
 ## 2. Bump the version
 
@@ -23,7 +22,7 @@ Edit only the `version` field, leave everything else untouched. Leave the change
 
 ## 3. Collect the merged pull requests
 
-The latest tag (see the context at the end of this prompt) marks the last release. List the pull requests merged since it, and read the full description of each one:
+The latest tag (see the Context section below) marks the last release. List the pull requests merged since it, and read the full description of each one:
 
 ```sh
 gh pr list --state all --limit 50 --json number,title,body,mergedAt,url
@@ -70,10 +69,16 @@ Never publish the release (no `--draft` omission, no `--publish`): the user revi
 
 ## Context
 
-The 3 latest releases, as a structure and syntax reference:
+Before drafting, run these two commands and read their output:
 
-!`gh api repos/Bluzzi/eslint-config/releases -q '.[0:3][] | "## " + (.name // "untitled") + " (tag " + .tag_name + ")\n\n" + (.body // "empty body") + "\n"'`
+- The 3 latest releases, as a structure and syntax reference:
 
-The commits since the latest tag:
+  ```sh
+  gh api repos/Bluzzi/eslint-config/releases -q '.[0:3][] | "## " + (.name // "untitled") + " (tag " + .tag_name + ")\n\n" + (.body // "empty body") + "\n"'
+  ```
 
-!`git fetch origin --tags && git log --oneline "$(git describe --tags --abbrev=0)..HEAD"`
+- The commits since the latest tag:
+
+  ```sh
+  git fetch origin --tags && git log --oneline "$(git describe --tags --abbrev=0)..HEAD"
+  ```
