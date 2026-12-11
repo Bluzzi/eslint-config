@@ -10,3 +10,5 @@ export { default as queryPlugin } from "@tanstack/eslint-plugin-query";
 export { default as perfectionistPlugin } from "eslint-plugin-perfectionist";
 
 export { default as typescriptParser } from "@typescript-eslint/parser";
+
+export { default as flatGitignore } from "eslint-config-flat-gitignore";

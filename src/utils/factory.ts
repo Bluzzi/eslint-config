@@ -1,5 +1,6 @@
 import type { Awaitable, ConfigNames, OptionsConfig, TypedFlatConfigItem } from "#/types/type";
 import type { Linter } from "eslint";
+import { gitignore } from "#/configs/gitignore";
 import { ignore } from "#/configs/ignore";
 import { javascript } from "#/configs/javascript";
 import { jsxA11y } from "#/configs/jsx-a11y";
@@ -28,6 +29,14 @@ export const eslintConfig = async (
     jsxA11y: isPackageExists("react"),
     query: ["@tanstack/react-query", "@tanstack/vue-query", "@tanstack/solid-query", "@tanstack/svelte-query"].some((p) => isPackageExists(p)),
   };
+
+  // Gitignore:
+  const { gitignore: gitignoreOptions = true } = options;
+
+  if (gitignoreOptions !== false) {
+    enabledConfigs.push("gitignore");
+    configs.push(gitignore(gitignoreOptions === true ? {} : gitignoreOptions));
+  }
 
   // Ignore:
   enabledConfigs.push("ignore");

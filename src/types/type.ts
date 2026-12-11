@@ -1,4 +1,5 @@
 import type { ConfigNames, RuleOptions } from "./gen";
+import type { ParamsGitignore } from "#/configs/gitignore";
 import type { ParamsStylistic } from "#/configs/stylistic";
 import type { Linter } from "eslint";
 
@@ -23,6 +24,15 @@ export type TypedFlatConfigItem = Omit<Linter.Config<Linter.RulesRecord & Rules>
 };
 
 export type OptionsConfig = {
+  /**
+   * Ignore the files listed in the project's `.gitignore`.
+   * Pass an object to customize the behavior (e.g. `{ root: true }`, `{ files: [".gitignore", ".eslintignore"] }`).
+   *
+   * @see https://github.com/antfu/eslint-config-flat-gitignore
+   * @default true
+   */
+  gitignore?: boolean | ParamsGitignore;
+
   /**
    * Definitions of basic formatting rules.
    */
