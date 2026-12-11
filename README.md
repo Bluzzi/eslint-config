@@ -94,6 +94,18 @@ export default eslintConfig({
 });
 ```
 
+Files listed in your project's `.gitignore` are ignored automatically (via [eslint-config-flat-gitignore](https://github.com/antfu/eslint-config-flat-gitignore)), and no error is thrown if there is no `.gitignore`. You can disable it, or pass [options](https://github.com/antfu/eslint-config-flat-gitignore#options) to customize it:
+```js
+export default eslintConfig({
+  gitignore: false,
+  // or:
+  gitignore: {
+    root: true, // don't search for `.gitignore` in parent directories
+    files: [".gitignore", ".eslintignore"],
+  },
+});
+```
+
 You can make full use of the power of [ESLint's flat configs](https://eslint.org/docs/latest/use/configure/configuration-files) to extend the configuration as much as you like:
 ```js
 export default eslintConfig(
