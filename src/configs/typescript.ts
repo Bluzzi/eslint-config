@@ -46,6 +46,7 @@ export const typescript = (): TypedFlatConfigItem => {
           { from: "package", name: "Response", package: "undici-types" },
         ],
       }],
+      "@typescript-eslint/no-floating-promises": ["error", { checkThenables: true }], // Also check thenables that are not native promises, such as Fastify `register()`: https://github.com/fastify/fastify-rate-limit/issues/292
       "@typescript-eslint/no-misused-promises": ["error", { checksVoidReturn: { attributes: false } }], // https://github.com/orgs/react-hook-form/discussions/8622
       "@typescript-eslint/no-non-null-assertion": "off", // Not relevant: non-null assertions are often necessary with `noUncheckedIndexedAccess`, redundant ones are already caught by `no-unnecessary-type-assertion`
       "@typescript-eslint/no-confusing-void-expression": "off", // Not relevant: arrow shorthand returning `void` calls is ubiquitous in React event handlers (e.g. `onClick={() => setState(x)}`)
