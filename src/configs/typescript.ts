@@ -38,7 +38,14 @@ export const typescript = (): TypedFlatConfigItem => {
       "@typescript-eslint/require-array-sort-compare": "error",
       "no-return-await": "off",
       "@typescript-eslint/return-await": "error",
-      "@typescript-eslint/strict-boolean-expressions": "error",
+      // React Router `redirect()` returns a `Response` that must be thrown, it is declared in `lib.dom` or in `@types/node` / `undici-types` when the DOM lib is not enabled
+      "@typescript-eslint/only-throw-error": ["error", {
+        allow: [
+          { from: "lib", name: "Response" },
+          { from: "package", name: "Response", package: "@types/node" },
+          { from: "package", name: "Response", package: "undici-types" },
+        ],
+      }],
       "@typescript-eslint/no-misused-promises": ["error", { checksVoidReturn: { attributes: false } }], // https://github.com/orgs/react-hook-form/discussions/8622
       "@typescript-eslint/no-non-null-assertion": "off", // Not relevant: non-null assertions are often necessary with `noUncheckedIndexedAccess`, redundant ones are already caught by `no-unnecessary-type-assertion`
       "@typescript-eslint/no-confusing-void-expression": "off", // Not relevant: arrow shorthand returning `void` calls is ubiquitous in React event handlers (e.g. `onClick={() => setState(x)}`)

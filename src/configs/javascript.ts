@@ -46,6 +46,7 @@ export const javascript = (): TypedFlatConfigItem => {
       "no-caller": "error",
       "no-else-return": "error",
       "no-empty-function": "error",
+      "no-empty-pattern": "off",
       "no-eq-null": "error",
       "no-eval": "error",
       "no-implied-eval": "error",

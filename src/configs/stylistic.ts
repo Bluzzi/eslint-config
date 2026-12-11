@@ -57,6 +57,7 @@ export const stylistic = ({ indent = 2, quotes = "double", semi = true, jsx = fa
 
       "@stylistic/jsx-self-closing-comp": ["error", { component: true, html: true }],
       "@stylistic/jsx-curly-brace-presence": ["error", { props: "never", children: "never" }],
+      "@stylistic/jsx-one-expression-per-line": ["error", { allow: "non-jsx" }],
 
       "@stylistic/multiline-ternary": ["error", "never"],
 
