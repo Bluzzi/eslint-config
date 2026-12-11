@@ -6,6 +6,7 @@ export const ignore = (): TypedFlatConfigItem => {
     ignores: [
       "**/node_modules",
       "**/dist",
+      "**/build",
       "**/package-lock.json",
       "**/yarn.lock",
       "**/pnpm-lock.yaml",
@@ -13,6 +14,9 @@ export const ignore = (): TypedFlatConfigItem => {
 
       "**/output",
       "**/coverage",
+      "**/playwright-report",
+      "**/test-results",
+      "**/blob-report",
       "**/temp",
       "**/.temp",
       "**/tmp",
@@ -21,6 +25,7 @@ export const ignore = (): TypedFlatConfigItem => {
       "**/.vitepress/cache",
       "**/.nuxt",
       "**/.next",
+      "**/.expo",
       "**/.react-router",
       "**/.vercel",
       "**/.changeset",
@@ -37,6 +42,7 @@ export const ignore = (): TypedFlatConfigItem => {
       "**/__snapshots__",
       "**/auto-import?(s).d.ts",
       "**/components.d.ts",
+      "**/expo-env.d.ts",
     ],
   };
 };
